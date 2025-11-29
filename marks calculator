@@ -1,0 +1,37 @@
+#include <stdio.h>
+
+int Total(int *marks, int index, int n) {
+    if (index == n) {
+        return 0;
+    } else {
+        return marks[index] + Total(marks, index + 1, n);
+    }
+}
+
+int main() {
+    int marks[5];
+    char *subjects[] = {"English", "Physics", "Chemistry", "Maths", "Electronics"};
+
+    printf("Enter marks for the following subjects (Out of 100):\n");
+
+    for (int i = 0; i < 5; i++) {
+        printf("%s: ", subjects[i]);
+        scanf("%d", (marks + i));  
+    }
+
+    int total = Total(marks, 0, 5);
+
+    printf("\nIndividual Marks :\n");
+    for (int i = 0; i < 5; i++) {
+        printf("%s: %d\n", subjects[i], marks[i]);
+    }
+
+    printf("\nTotal Marks = %d / 500\n", total);
+
+    if (total > 200)
+        printf("Result: PASS\n");
+    else
+        printf("Result: FAIL\n");
+
+    return 0;
+}
